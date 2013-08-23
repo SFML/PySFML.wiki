@@ -6,7 +6,7 @@ When multiple extension classes inherit to each other, the inherited classes end
 sf.Window wraps the native sf::Window type and therefore has an internal pointer to sf::Window.
 sf::RenderWindow wraps the native sf::RenderWindow and inherits from sf.Window, therefore it has two internal pointers, one to sf::Window and the second to sf::RenderWindow.
 
-Cython offers two constructors and one destructor: __init__, __cinit__, __dealloc__. Their behaviors is well defined but rigid. We can't prevent __cinit__ or __dealloc__ from being called or we can't recall them.
+Cython offers two constructors and one destructor: ```__init__```, ```__cinit__```, ```__dealloc__```. Their behaviors is well defined but rigid. We can't prevent ```__cinit__``` or ```__dealloc__``` from being called or we can't recall them.
 
 As we can't mess up the internal pointer of a parent class and as we're quite stuck in this strict behavior, we'll need to carefully respect some rules, which are, by the way, only related to this bindings and these are part of its convention.
 
@@ -47,10 +47,10 @@ We need to find out a proper way to perform allocation and deallocation.
 
 ### Rules
 _Allocation rules_
-- Never use __cinit__, always use __init__.
-- In __init__, never initialize a parent (no super())
-- In __init__, you always need to check if the local internal pointer is NULL before performing its allocation.
-- In __init__, just after the main allocation, update the internal pointer of all parents (you'll need to cast it).
+- Never use ```__cinit__```, always use ```__init__```.
+- In ```__init__```, never initialize a parent (no super())
+- In ```__init__```, you always need to check if the local internal pointer is NULL before performing its allocation.
+- In ```__init__```, just after the main allocation, update the internal pointer of all parents (you'll need to cast it).
 
 _Deallocation rules_
 - You need to make sure the parent's internal pointer is NULL.
@@ -88,7 +88,7 @@ class RenderWindow(Window):
 ```
 
 ### Explanations
-As we perform C allocation in __init__, we need to anticipate the user code. He might call __init__(self, args) as much as he wants, that's why we check if the allocation already has been performed or not.
+As we perform C allocation in ```__init__```, we need to anticipate the user code. He might call ```__init__(self, args)``` as much as he wants, that's why we check if the allocation already has been performed or not.
 
 Each class is responsible for its own allocation and deallocation and give a hint to its parents so they can behave properly.
 
