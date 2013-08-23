@@ -10,7 +10,7 @@ Cython offers two constructors and one destructor: ```__init__```, ```__cinit__`
 
 As we can't mess up the internal pointer of a parent class and as we're quite stuck in this strict behavior, we'll need to carefully respect some rules, which are, by the way, only related to this bindings and these are part of its convention.
 
-**_Note:** There's a document on the Cython wiki (http://wiki.cython.org/WrappingSetOfCppClasses) but I wasn't satisfied. He ends up with multiple useless allocation/deallocation to solve common issues..._
+_**Note:** There's a document on the Cython wiki (http://wiki.cython.org/WrappingSetOfCppClasses) but I wasn't satisfied. He ends up with multiple useless allocation/deallocation to solve common issues..._
 
 ### Introduction
 Let's see a snippet summarizing what we've said so far:
@@ -41,7 +41,7 @@ RenderWindow::__init__()
 RenderWindow::__dealloc__()
 Window::__dealloc__()
 
-**_Note:** we could call Window::__init__() from RenderWindow::__init__()_
+_**Note:** we could call Window::__init__() from RenderWindow::__init__()_
 
 We need to find out a proper way to perform allocation and deallocation.
 
@@ -54,7 +54,8 @@ _Allocation rules_
 
 _Deallocation rules_
 - You need to make sure the parent's internal pointer is NULL.
-**_Note:** just its parent, don't worry about grand-parents, etc. as it's a recursive mechanism: a parent will take care of its own parent._
+
+_**Note:** just its parent, don't worry about grand-parents, etc. as it's a recursive mechanism: a parent will take care of its own parent._
 - You need to delete your local internal pointer only if it's value isn't NULL.
 
 No matter how complex an inheritance tree is, these simple rules will ensure a correct behavior.
