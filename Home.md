@@ -1,3 +1,5 @@
+[[Internal pointers]]
+
 ## Create Windows installers
 To create Windows installers I include the required *.dll. It requires to add some lines to setup.py and dll files in a directory named "dlls" inside the package.
 
