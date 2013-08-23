@@ -1,2 +1,2 @@
-[[Internal pointers]]
-[[Windows installers]]
+* [[Internal pointers]]
+* [[Windows installers]]
