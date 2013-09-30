@@ -1,7 +1,7 @@
 # Overview
 It is a port of the [original](https://github.com/LaurentGomila/SFML/wiki/Source%3A-Simple-Collision-Detection-for-SFML-2) SFML2 collision detection code.
 
-**This is a work-in-progress - only BoundingBoxTest has been implemented so far. **
+**This is a work-in-progress - only BoundingBoxTest has been implemented so far.**
 
 # Code
 To use this code save the following file and include it into your current Python-SFML project
