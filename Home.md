@@ -6,6 +6,7 @@ You are encouraged to come and share all kind of personal contributions: new pag
 ## Content
 * [[Curvy strokes]]
 * [[Rounded Rectangle Shape]]
+* [[Simple Collision Detection]]
 
 ## Licensing
 All source code on this wiki is under the Public Domain License, unless the author of the source code specified a different license. In that case, the source code is under the license the author specified.
